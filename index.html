@@ -5,14 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#080807" />
     <meta name="description" content="A friendly guide to admissions in Rajasthan." />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <title>Rinee — Rajasthan Admissions Guide</title>
     <style>
       :root {
         color-scheme: dark;
-        font-family: "DM Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-family: "Times New Roman", Times, serif;
         --ink: #fff9eb;
         --muted: #b4a88d;
         --line: rgba(238, 202, 126, .17);
@@ -144,7 +141,7 @@
         z-index: -1;
         inset: 12px;
         content: "";
-        border-radius: 42% 58% 62% 38% / 38% 43% 57% 62%;
+        border-radius: 20% 32% 19% 34% / 34% 20% 32% 20%;
         background: #bc832f;
         filter: blur(30px);
         opacity: .48;
@@ -155,19 +152,19 @@
         inset: 1px;
         overflow: hidden;
         border: 1px solid rgba(255, 226, 167, .26);
-        border-radius: 43% 57% 62% 38% / 38% 43% 57% 62%;
+        border-radius: 20% 32% 19% 34% / 34% 20% 32% 20%;
         background:
           radial-gradient(ellipse at 51% 51%, #050504 0 34%, rgba(8, 7, 5, .96) 45%, transparent 66%),
           radial-gradient(ellipse at 15% 39%, rgba(255, 231, 172, .92) 0 1.5%, rgba(232, 184, 94, .74) 6%, transparent 32%),
           radial-gradient(ellipse at 81% 67%, rgba(251, 211, 132, .84) 0 1%, rgba(176, 119, 43, .75) 8%, transparent 34%),
           conic-gradient(from 12deg at 50% 50%, #090805, #4e3516 9%, #f2d08b 19%, #34220c 28%, #8a5d23 42%, #f9dfa6 51%, #211706 62%, #bd8739 76%, #423016 88%, #090805);
         box-shadow: inset 0 0 19px rgba(8, 6, 3, .8), inset 0 0 3px rgba(255, 232, 185, .42), 0 0 12px rgba(223, 170, 83, .25);
-        animation: orb-morph 10s ease-in-out infinite;
+        animation: orb-morph 11s ease-in-out infinite;
       }
       .orb::before, .orb::after {
         position: absolute;
         content: "";
-        border-radius: 45% 55% 59% 41% / 38% 46% 54% 62%;
+        border-radius: 20% 32% 19% 34% / 34% 20% 32% 20%;
         mix-blend-mode: screen;
         pointer-events: none;
       }
@@ -201,7 +198,7 @@
         transform: rotate(-40deg);
       }
       .greeting { margin: 0; color: #c7b993; font-size: 15px; font-weight: 500; letter-spacing: -.015em; }
-      h1 { margin: 3px 0 0; font-family: Manrope, "DM Sans", sans-serif; font-size: clamp(22px, 3vw, 27px); line-height: 1.2; letter-spacing: -.045em; font-weight: 700; }
+      h1 { margin: 3px 0 0; font-family: "Times New Roman", Times, serif; font-size: clamp(22px, 3vw, 27px); line-height: 1.2; letter-spacing: -.02em; font-weight: 700; }
       .subline { max-width: 420px; margin: 10px 0 25px; color: #9b8a68; font-size: 12px; line-height: 1.65; }
       .chat-shell {
         width: min(100%, 580px);
@@ -309,10 +306,10 @@
       .toast.visible { opacity: 1; transform: translateY(0); }
       @keyframes orb-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
       @keyframes orb-morph {
-        0%, 100% { border-radius: 43% 57% 62% 38% / 38% 43% 57% 62%; transform: rotate(0deg) scale(1); }
-        25% { border-radius: 58% 42% 40% 60% / 45% 61% 39% 55%; transform: rotate(14deg) scale(1.02, .98); }
-        50% { border-radius: 37% 63% 54% 46% / 60% 38% 62% 40%; transform: rotate(1deg) scale(.98, 1.03); }
-        75% { border-radius: 60% 40% 46% 54% / 42% 57% 43% 58%; transform: rotate(-13deg) scale(1.02, 1.01); }
+        0%, 100% { border-radius: 20% 32% 19% 34% / 34% 20% 32% 20%; transform: rotate(45deg) scale(1); }
+        25% { border-radius: 28% 20% 34% 18% / 19% 33% 20% 32%; transform: rotate(56deg) scale(1.02, .98); }
+        50% { border-radius: 18% 35% 21% 29% / 31% 19% 34% 17%; transform: rotate(43deg) scale(.98, 1.03); }
+        75% { border-radius: 31% 18% 29% 22% / 20% 31% 18% 34%; transform: rotate(35deg) scale(1.02, 1.01); }
       }
       @keyframes orb-ripple { from { transform: rotate(-22deg) scale(.93, 1.03); opacity: .63; } to { transform: rotate(26deg) scale(1.08, .96); opacity: .95; } }
       @keyframes ribbon { from { transform: rotate(-37deg) scale(.94); } to { transform: rotate(28deg) scale(1.07); } }
