@@ -146,48 +146,7 @@
         opacity: .56;
         animation: halo 3.8s ease-in-out infinite alternate;
       }
-      .orb {
-        position: absolute;
-        inset: 3px;
-        overflow: hidden;
-        border: 1px solid rgba(91, 159, 255, .4);
-        border-radius: 23% 31% 24% 33% / 32% 23% 33% 24%;
-        background: #070b14;
-        box-shadow: inset -11px -12px 22px rgba(0, 0, 24, .78), inset 4px 3px 13px rgba(65, 132, 255, .16), 0 0 18px rgba(64, 132, 255, .25);
-        animation: orb-morph 6.8s ease-in-out infinite;
-      }
-      .orb::before, .orb::after {
-        position: absolute;
-        content: "";
-        border-radius: 23% 31% 24% 33% / 32% 23% 33% 24%;
-        mix-blend-mode: screen;
-        pointer-events: none;
-      }
-      .orb::before {
-        inset: -7%;
-        background: conic-gradient(from 0deg, transparent 0 38%, #355df0 44%, #72e5ff 51%, transparent 59% 100%);
-        -webkit-mask: radial-gradient(ellipse at center, transparent 56%, #000 60% 73%, transparent 78%);
-        mask: radial-gradient(ellipse at center, transparent 56%, #000 60% 73%, transparent 78%);
-        filter: blur(1.4px);
-        animation: border-sweep 3.8s linear infinite;
-      }
-      .orb::after {
-        inset: 7%;
-        border: 1px solid rgba(66, 112, 226, .12);
-        background: radial-gradient(ellipse at 35% 31%, rgba(36, 76, 156, .2), transparent 48%);
-      }
-      .orb-glint {
-        position: absolute;
-        z-index: 1;
-        top: 22%;
-        left: 31%;
-        width: 23%;
-        height: 10%;
-        border-radius: 50%;
-        background: rgba(114, 229, 255, .6);
-        filter: blur(6px);
-        transform: rotate(-40deg);
-      }
+      .orb-svg { position: absolute; inset: -5%; width: 110%; height: 110%; overflow: visible; filter: drop-shadow(0 0 14px rgba(61, 112, 255, .24)); }
       .greeting { margin: 0; color: #a8b8c0; font-size: 15px; font-weight: 500; letter-spacing: -.015em; }
       h1 { margin: 3px 0 0; font-size: clamp(22px, 3vw, 27px); line-height: 1.2; letter-spacing: -.04em; font-weight: 650; }
       .subline { max-width: 420px; margin: 10px 0 25px; color: #77909c; font-size: 12px; line-height: 1.55; }
@@ -296,16 +255,6 @@
       }
       .toast.visible { opacity: 1; transform: translateY(0); }
       @keyframes orb-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
-      @keyframes orb-morph {
-        0%, 100% { border-radius: 24% 40% 28% 43% / 42% 27% 43% 29%; transform: rotate(44deg) scale(1, 1); }
-        16% { border-radius: 39% 25% 44% 27% / 28% 42% 27% 43%; transform: rotate(51deg) scale(1.03, .97); }
-        33% { border-radius: 27% 43% 31% 39% / 39% 30% 43% 28%; transform: rotate(47deg) scale(.98, 1.03); }
-        50% { border-radius: 42% 27% 39% 29% / 30% 44% 28% 42%; transform: rotate(39deg) scale(1.04, 1); }
-        68% { border-radius: 29% 41% 25% 45% / 44% 28% 40% 26%; transform: rotate(42deg) scale(.98, 1.02); }
-        84% { border-radius: 40% 28% 42% 26% / 27% 39% 29% 43%; transform: rotate(49deg) scale(1.02, .98); }
-      }
-      @keyframes border-sweep { to { transform: rotate(360deg); } }
-      @keyframes ribbon { from { transform: rotate(-37deg) scale(.94); } to { transform: rotate(28deg) scale(1.07); } }
       @keyframes halo { from { opacity: .38; transform: scale(.9); } to { opacity: .7; transform: scale(1.1); } }
       @keyframes reveal { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 
@@ -365,7 +314,39 @@
 
       <main class="main">
         <section class="welcome" aria-labelledby="welcome-title">
-          <div class="orb-wrap" role="img" aria-label="Animated AI assistant orb"><div class="orb"></div><span class="orb-glint"></span></div>
+          <div class="orb-wrap" role="img" aria-label="Animated blue energy orb">
+            <svg class="orb-svg" viewBox="0 0 120 120" aria-hidden="true">
+              <defs>
+                <radialGradient id="orb-core" cx="40%" cy="34%" r="76%">
+                  <stop offset="0" stop-color="#101b32" />
+                  <stop offset=".58" stop-color="#070b14" />
+                  <stop offset="1" stop-color="#030509" />
+                </radialGradient>
+                <linearGradient id="orb-rim" x1="4" y1="8" x2="112" y2="110" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#426dff" />
+                  <stop offset=".48" stop-color="#7ceaff" />
+                  <stop offset="1" stop-color="#426dff" />
+                  <animateTransform attributeName="gradientTransform" type="rotate" from="0 60 60" to="360 60 60" dur="5s" repeatCount="indefinite" />
+                </linearGradient>
+                <filter id="orb-soft-glow" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="4.5" />
+                </filter>
+                <filter id="orb-warp" x="-35%" y="-35%" width="170%" height="170%">
+                  <feTurbulence type="fractalNoise" baseFrequency=".014 .02" numOctaves="2" seed="8" result="noise">
+                    <animate attributeName="baseFrequency" values=".012 .019;.018 .012;.01 .017;.015 .022;.012 .019" dur="7s" repeatCount="indefinite" />
+                  </feTurbulence>
+                  <feDisplacementMap in="SourceGraphic" in2="noise" scale="8" xChannelSelector="R" yChannelSelector="G">
+                    <animate attributeName="scale" values="5;11;7;12;5" dur="7s" repeatCount="indefinite" />
+                  </feDisplacementMap>
+                </filter>
+                <path id="orb-shape" d="M60 7 C74 8 81 18 92 30 C104 42 114 52 109 66 C103 82 92 92 81 104 C71 115 59 119 47 110 C34 101 22 91 13 77 C4 63 8 50 17 38 C28 25 36 16 43 9 C48 5 54 6 60 7 Z">
+                  <animate attributeName="d" dur="7s" repeatCount="indefinite" values="M60 7 C74 8 81 18 92 30 C104 42 114 52 109 66 C103 82 92 92 81 104 C71 115 59 119 47 110 C34 101 22 91 13 77 C4 63 8 50 17 38 C28 25 36 16 43 9 C48 5 54 6 60 7 Z;M60 9 C76 5 85 19 95 28 C109 41 115 54 108 68 C100 84 91 90 78 103 C67 114 54 117 43 106 C28 95 18 90 12 74 C5 60 9 46 20 35 C30 24 38 12 46 8 C52 5 56 7 60 9 Z;M60 5 C72 9 84 14 94 29 C103 42 116 51 111 65 C107 79 94 91 83 105 C72 118 61 117 48 112 C34 107 24 92 12 79 C2 67 7 54 15 39 C24 25 35 16 42 8 C48 3 54 4 60 5 Z;M60 7 C74 8 81 18 92 30 C104 42 114 52 109 66 C103 82 92 92 81 104 C71 115 59 119 47 110 C34 101 22 91 13 77 C4 63 8 50 17 38 C28 25 36 16 43 9 C48 5 54 6 60 7 Z" />
+                </path>
+              </defs>
+              <use href="#orb-shape" fill="url(#orb-core)" stroke="url(#orb-rim)" stroke-width="2.2" filter="url(#orb-warp)" />
+              <use href="#orb-shape" fill="none" stroke="url(#orb-rim)" stroke-width="8" opacity=".35" filter="url(#orb-soft-glow)" />
+            </svg>
+          </div>
           <p class="greeting">Hi, Rinee</p>
           <h1 id="welcome-title">How can I help today?</h1>
           <p class="subline">Your friendly guide to college admissions in Rajasthan.<br />Ask a question to get started.</p>
