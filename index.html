@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07131a" />
+    <meta name="description" content="A friendly guide to admissions in Rajasthan." />
+    <title>Rinee — Rajasthan Admissions Guide</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --ink: #f5f8fb;
+        --muted: #8fa3b0;
+        --line: rgba(204, 230, 240, .13);
+        --glass: rgba(13, 31, 42, .78);
+        --cyan: #43d7ee;
+      }
+
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-width: 320px;
+        min-height: 100vh;
+        overflow: hidden;
+        color: var(--ink);
+        background:
+          radial-gradient(ellipse 56% 34% at 54% 100%, rgba(0, 144, 171, .28), transparent 73%),
+          radial-gradient(ellipse 35% 29% at 79% 92%, rgba(15, 97, 132, .22), transparent 75%),
+          radial-gradient(ellipse 43% 38% at 48% 71%, rgba(9, 48, 64, .28), transparent 76%),
+          #07090d;
+      }
+
+      button, textarea { font: inherit; }
+      button { color: inherit; }
+      .app { position: relative; width: 100%; min-height: 100svh; isolation: isolate; }
+      .app::after {
+        position: absolute;
+        z-index: -1;
+        inset: auto 0 0;
+        height: 37vh;
+        content: "";
+        opacity: .45;
+        background: linear-gradient(0deg, rgba(0, 34, 45, .18), transparent);
+        pointer-events: none;
+      }
+      .topbar {
+        position: absolute;
+        z-index: 5;
+        top: 18px;
+        right: 22px;
+        left: 22px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .icon-button {
+        display: grid;
+        width: 42px;
+        height: 42px;
+        place-items: center;
+        border: 1px solid transparent;
+        border-radius: 14px;
+        color: #dbe6ec;
+        background: rgba(8, 13, 18, .54);
+        cursor: pointer;
+        transition: background .2s ease, border-color .2s ease, transform .2s ease;
+      }
+      .icon-button:hover { transform: translateY(-1px); border-color: var(--line); background: rgba(24, 38, 46, .78); }
+      .icon-button svg { width: 19px; height: 19px; }
+      .menu-dots { font-size: 23px; line-height: 1; letter-spacing: 2px; transform: translateY(-4px); }
+
+      .rail {
+        position: absolute;
+        z-index: 4;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        display: flex;
+        width: 62px;
+        align-items: center;
+        flex-direction: column;
+        padding: 22px 0 18px;
+        border-right: 1px solid rgba(255,255,255,.035);
+        background: linear-gradient(90deg, rgba(4,8,12,.35), transparent);
+      }
+      .rail-logo {
+        display: grid;
+        width: 30px;
+        height: 30px;
+        margin-top: 57px;
+        place-items: center;
+        border: 1px solid rgba(122, 231, 255, .55);
+        border-radius: 50%;
+        color: #091016;
+        background: linear-gradient(145deg, #b5f7ff, #45c9e6 60%, #277dbe);
+        box-shadow: 0 0 20px rgba(54, 213, 242, .34);
+        font-size: 12px;
+        font-weight: 800;
+      }
+      .rail-track { display: flex; flex: 1; align-items: center; flex-direction: column; gap: 14px; padding-top: 15px; }
+      .rail-dot { width: 5px; height: 5px; border: 0; border-radius: 50%; background: rgba(211, 230, 237, .48); cursor: pointer; transition: .2s ease; }
+      .rail-dot.active { width: 7px; height: 7px; background: #55dcf4; box-shadow: 0 0 11px #55dcf4; }
+      .rail-spacer { flex: 1; }
+      .avatar {
+        display: grid;
+        width: 30px;
+        height: 30px;
+        margin: 11px 0 6px;
+        place-items: center;
+        border: 1px solid rgba(255,255,255,.18);
+        border-radius: 50%;
+        color: #fff;
+        background: linear-gradient(145deg, #be8c78, #463c50 52%, #203a49);
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .main {
+        display: flex;
+        min-height: 100svh;
+        align-items: center;
+        flex-direction: column;
+        justify-content: center;
+        padding: 56px 26px 34px 86px;
+        text-align: center;
+        transform: translateY(9px);
+      }
+      .welcome { width: min(100%, 650px); display: flex; align-items: center; flex-direction: column; }
+      .orb-wrap {
+        position: relative;
+        width: 78px;
+        height: 78px;
+        margin-bottom: 10px;
+        filter: drop-shadow(0 7px 16px rgba(0, 119, 255, .23));
+        animation: orb-float 4.8s ease-in-out infinite;
+      }
+      .orb-wrap::before {
+        position: absolute;
+        z-index: -1;
+        inset: 13px;
+        content: "";
+        border-radius: 50%;
+        background: #236fe9;
+        filter: blur(22px);
+        opacity: .56;
+        animation: halo 3.8s ease-in-out infinite alternate;
+      }
+      .orb {
+        position: absolute;
+        inset: 3px;
+        overflow: hidden;
+        border: 1px solid rgba(174, 212, 255, .36);
+        border-radius: 50%;
+        background:
+          radial-gradient(ellipse at 58% 37%, rgba(255, 233, 184, .99) 0 5%, rgba(254, 128, 68, .94) 8%, transparent 20%),
+          radial-gradient(ellipse at 43% 66%, rgba(97, 222, 255, .96) 0 9%, transparent 24%),
+          radial-gradient(ellipse at 69% 61%, rgba(255, 197, 100, .92) 0 6%, transparent 22%),
+          radial-gradient(ellipse at 39% 37%, #3696ff 0 9%, transparent 27%),
+          conic-gradient(from 25deg at 52% 49%, #111c75, #db5fcd, #152cc1, #18bde8, #2d2e99, #f3a743, #352184, #111c75);
+        box-shadow: inset -9px -11px 18px rgba(0, 0, 24, .7), inset 5px 4px 15px rgba(255,255,255,.22), 0 0 16px rgba(64, 132, 255, .24);
+        animation: orb-turn 9s linear infinite;
+      }
+      .orb::before, .orb::after {
+        position: absolute;
+        content: "";
+        border-radius: 50%;
+        mix-blend-mode: screen;
+        pointer-events: none;
+      }
+      .orb::before {
+        inset: 7% -28%;
+        border: 6px solid transparent;
+        border-top-color: rgba(104, 218, 255, .88);
+        border-right-color: rgba(81, 103, 255, .78);
+        filter: blur(2px);
+        transform: rotate(-37deg);
+        animation: ribbon 5.5s ease-in-out infinite alternate;
+      }
+      .orb::after {
+        inset: 17% -17%;
+        border: 4px solid transparent;
+        border-bottom-color: rgba(250, 179, 81, .88);
+        border-left-color: rgba(232, 92, 174, .76);
+        filter: blur(1px);
+        transform: rotate(33deg);
+        animation: ribbon 4.3s ease-in-out infinite alternate-reverse;
+      }
+      .orb-glint {
+        position: absolute;
+        z-index: 1;
+        top: 13px;
+        left: 23px;
+        width: 20px;
+        height: 9px;
+        border-radius: 50%;
+        background: rgba(255,255,255,.56);
+        filter: blur(5px);
+        transform: rotate(-40deg);
+      }
+      .greeting { margin: 0; color: #a8b8c0; font-size: 15px; font-weight: 500; letter-spacing: -.015em; }
+      h1 { margin: 3px 0 0; font-size: clamp(22px, 3vw, 27px); line-height: 1.2; letter-spacing: -.04em; font-weight: 650; }
+      .subline { max-width: 420px; margin: 10px 0 25px; color: #77909c; font-size: 12px; line-height: 1.55; }
+      .chat-shell {
+        width: min(100%, 580px);
+        padding: 0;
+        border: 1px solid rgba(202, 235, 247, .17);
+        border-radius: 17px;
+        background: linear-gradient(145deg, rgba(24, 45, 58, .9), rgba(12, 27, 36, .89));
+        box-shadow: 0 18px 58px rgba(0,0,0,.24), inset 0 1px rgba(255,255,255,.055), 0 0 26px rgba(17, 134, 163, .08);
+        text-align: left;
+        backdrop-filter: blur(24px);
+        transition: border-color .2s ease, box-shadow .2s ease;
+      }
+      .chat-shell:focus-within { border-color: rgba(78, 217, 241, .47); box-shadow: 0 18px 58px rgba(0,0,0,.24), 0 0 25px rgba(17, 185, 213, .12); }
+      .chat-label { display: flex; align-items: center; gap: 8px; padding: 13px 15px 2px; color: #b5c8ce; font-size: 11px; font-weight: 600; }
+      .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #5fe5d1; box-shadow: 0 0 9px rgba(95,229,209,.7); }
+      .chat-input-row { display: flex; align-items: flex-end; gap: 12px; padding: 5px 10px 10px 15px; }
+      textarea {
+        display: block;
+        width: 100%;
+        min-height: 63px;
+        max-height: 140px;
+        resize: none;
+        padding: 10px 0 6px;
+        border: 0;
+        outline: 0;
+        color: var(--ink);
+        background: transparent;
+        font-size: 14px;
+        line-height: 1.55;
+      }
+      textarea::placeholder { color: #78909d; }
+      .send-button {
+        display: grid;
+        flex: 0 0 35px;
+        width: 35px;
+        height: 35px;
+        margin-bottom: 1px;
+        place-items: center;
+        border: 0;
+        border-radius: 50%;
+        color: #061219;
+        background: linear-gradient(140deg, #80f2f6, #25b8dd);
+        box-shadow: 0 0 17px rgba(61, 204, 231, .24);
+        cursor: pointer;
+        transition: transform .18s ease, filter .18s ease;
+      }
+      .send-button:hover { transform: scale(1.06); filter: brightness(1.12); }
+      .send-button svg { width: 17px; height: 17px; }
+      .suggestions { display: grid; width: min(100%, 580px); grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 15px; text-align: left; }
+      .suggestion {
+        min-height: 61px;
+        padding: 10px 11px;
+        border: 1px solid transparent;
+        border-radius: 10px;
+        color: #9eb3bc;
+        background: rgba(18, 35, 44, .34);
+        text-align: left;
+        cursor: pointer;
+        transition: .2s ease;
+      }
+      .suggestion:hover { border-color: rgba(120, 218, 235, .2); background: rgba(24, 51, 62, .58); transform: translateY(-2px); }
+      .suggestion strong { display: flex; align-items: center; gap: 7px; margin-bottom: 4px; color: #d3e1e5; font-size: 11px; font-weight: 600; }
+      .suggestion p { margin: 0; font-size: 10px; line-height: 1.4; color: #78919c; }
+      .suggestion svg { width: 13px; height: 13px; color: #54d1e4; }
+      .response {
+        display: none;
+        width: min(100%, 580px);
+        max-height: min(28vh, 220px);
+        overflow: auto;
+        margin: 0 0 12px;
+        padding: 12px 15px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        color: #abc0c8;
+        background: rgba(11, 27, 35, .68);
+        text-align: left;
+        font-size: 13px;
+        line-height: 1.6;
+      }
+      .response.visible { display: block; animation: reveal .24s ease both; }
+      .response .user-line { margin: 0 0 9px; color: #f1f7f8; }
+      .response .bot-line { margin: 0; }
+      .response .tag { display: block; margin-bottom: 2px; color: #58d5e4; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+      .corner-action { position: absolute; right: 24px; bottom: 21px; }
+      .corner-action .icon-button { width: 43px; height: 43px; border-color: rgba(178, 217, 227, .13); border-radius: 50%; background: rgba(14, 31, 39, .67); }
+      .corner-action svg { width: 19px; height: 19px; }
+      .toast {
+        position: absolute;
+        top: 72px;
+        right: 22px;
+        z-index: 6;
+        max-width: min(280px, calc(100vw - 35px));
+        padding: 12px 15px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        color: #b9cbd1;
+        background: rgba(14, 31, 40, .94);
+        box-shadow: 0 12px 35px rgba(0,0,0,.25);
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-5px);
+        transition: .2s ease;
+        font-size: 12px;
+      }
+      .toast.visible { opacity: 1; transform: translateY(0); }
+      @keyframes orb-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+      @keyframes orb-turn { to { filter: hue-rotate(360deg); } }
+      @keyframes ribbon { from { transform: rotate(-37deg) scale(.94); } to { transform: rotate(28deg) scale(1.07); } }
+      @keyframes halo { from { opacity: .38; transform: scale(.9); } to { opacity: .7; transform: scale(1.1); } }
+      @keyframes reveal { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+      @media (max-width: 600px) {
+        .topbar { top: 12px; right: 13px; left: 13px; }
+        .icon-button { width: 38px; height: 38px; }
+        .rail { width: 45px; padding-top: 14px; }
+        .rail-logo { margin-top: 54px; }
+        .main { padding: 54px 16px 62px 58px; transform: translateY(2px); }
+        .orb-wrap { width: 70px; height: 70px; margin-bottom: 8px; }
+        h1 { font-size: 23px; }
+        .subline { margin: 8px 0 20px; font-size: 11px; }
+        .chat-shell { border-radius: 15px; }
+        textarea { min-height: 58px; font-size: 13px; }
+        .suggestions { gap: 6px; margin-top: 12px; }
+        .suggestion { min-height: 63px; padding: 9px 7px; }
+        .suggestion strong { gap: 5px; font-size: 10px; }
+        .suggestion p { font-size: 9px; }
+        .corner-action { right: 14px; bottom: 12px; }
+        .corner-action .icon-button { width: 38px; height: 38px; }
+      }
+      @media (max-height: 680px) {
+        .main { justify-content: flex-start; padding-top: 47px; padding-bottom: 20px; transform: none; }
+        .orb-wrap { width: 62px; height: 62px; margin-bottom: 4px; }
+        .subline { margin: 6px 0 14px; }
+        .chat-input-row { padding-top: 2px; padding-bottom: 7px; }
+        textarea { min-height: 50px; }
+        .suggestion { min-height: 54px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar" aria-label="Page controls">
+        <button class="icon-button" id="backButton" type="button" aria-label="Go back" title="Go back">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 18-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="icon-button" id="menuButton" type="button" aria-label="More options" title="More options"><span class="menu-dots" aria-hidden="true">···</span></button>
+      </header>
+
+      <aside class="rail" aria-label="Quick navigation">
+        <div class="rail-logo" aria-label="Rajasthan guide">R</div>
+        <nav class="rail-track" aria-label="Shortcuts">
+          <button class="rail-dot active" type="button" aria-label="Home" title="Home"></button>
+          <button class="rail-dot" type="button" aria-label="Admissions" title="Admissions"></button>
+          <button class="rail-dot" type="button" aria-label="Courses" title="Courses"></button>
+          <button class="rail-dot" type="button" aria-label="Colleges" title="Colleges"></button>
+          <span class="rail-spacer"></span>
+          <button class="rail-dot" type="button" aria-label="Help" title="Help"></button>
+          <button class="rail-dot" type="button" aria-label="Saved answers" title="Saved answers"></button>
+        </nav>
+        <button class="avatar" id="profileButton" type="button" aria-label="Rinee profile" title="Rinee">R</button>
+      </aside>
+
+      <main class="main">
+        <section class="welcome" aria-labelledby="welcome-title">
+          <div class="orb-wrap" role="img" aria-label="Animated AI assistant orb"><div class="orb"></div><span class="orb-glint"></span></div>
+          <p class="greeting">Hi, Rinee</p>
+          <h1 id="welcome-title">How can I help today?</h1>
+          <p class="subline">Your friendly guide to college admissions in Rajasthan.<br />Ask a question to get started.</p>
+
+          <div class="response" id="response" aria-live="polite"></div>
+          <form class="chat-shell" id="chatForm">
+            <div class="chat-label"><span class="live-dot"></span> Rajasthan Admissions Guide</div>
+            <div class="chat-input-row">
+              <textarea id="prompt" rows="2" placeholder="Ask about colleges, courses, or the admission process…" aria-label="Your question"></textarea>
+              <button class="send-button" type="submit" aria-label="Send message" title="Send message">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </form>
+
+          <div class="suggestions" aria-label="Suggested questions">
+            <button class="suggestion" type="button" data-prompt="What are the steps to apply for admission?"><strong><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.6"/><path d="M14 3v5h5M9 13h6M9 17h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> Admission steps</strong><p>Understand the application process</p></button>
+            <button class="suggestion" type="button" data-prompt="Help me find a course and college in Rajasthan."><strong><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 10 12 4l9 6v10H3V10Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 20v-6h6v6M7 11h.01M12 11h.01M17 11h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg> Find a college</strong><p>Explore courses and colleges</p></button>
+            <button class="suggestion" type="button" data-prompt="Which documents should I prepare for my application?"><strong><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 5 6v5c0 4.7 3 8.4 7 10 4-1.6 7-5.3 7-10V6l-7-3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Documents</strong><p>Get ready to apply with confidence</p></button>
+          </div>
+        </section>
+      </main>
+
+      <div class="corner-action"><button class="icon-button" id="themeButton" type="button" aria-label="Toggle ambient glow" title="Toggle ambient glow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.2 14.1A8.5 8.5 0 0 1 9.9 3.8 8.6 8.6 0 1 0 20.2 14.1Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m17.5 3 .5 1.5 1.5.5-1.5.5-.5 1.5-.5-1.5-1.5-.5 1.5-.5.5-1.5Z" fill="currentColor"/></svg></button></div>
+      <div class="toast" id="toast" role="status"></div>
+    </div>
+
+    <script>
+      const form = document.querySelector('#chatForm');
+      const input = document.querySelector('#prompt');
+      const response = document.querySelector('#response');
+      const toast = document.querySelector('#toast');
+      let toastTimer;
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add('visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('visible'), 2300);
+      }
+
+      function askQuestion(question) {
+        const clean = question.trim();
+        if (!clean) { input.focus(); return; }
+        response.innerHTML = '<p class="user-line"><span class="tag">You</span></p><p class="bot-line"><span class="tag">Rinee</span>I’m ready to help with that. Connect the admissions assistant to its knowledge base to provide verified answers about Rajasthan colleges and applications.</p>';
+        response.querySelector('.user-line').append(document.createTextNode(clean));
+        response.classList.add('visible');
+        input.value = '';
+        input.style.height = 'auto';
+        document.querySelector('.suggestions').style.display = 'none';
+      }
+
+      form.addEventListener('submit', (event) => { event.preventDefault(); askQuestion(input.value); });
+      document.querySelectorAll('.suggestion').forEach((button) => button.addEventListener('click', () => askQuestion(button.dataset.prompt)));
+      input.addEventListener('input', () => { input.style.height = 'auto'; input.style.height = `${Math.min(input.scrollHeight, 140)}px`; });
+      input.addEventListener('keydown', (event) => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); form.requestSubmit(); } });
+      document.querySelectorAll('.rail-dot').forEach((dot) => dot.addEventListener('click', () => {
+        document.querySelectorAll('.rail-dot').forEach((other) => other.classList.remove('active'));
+        dot.classList.add('active');
+        showToast(`${dot.getAttribute('aria-label')} shortcut`);
+      }));
+      document.querySelector('#backButton').addEventListener('click', () => showToast('You’re at the home page'));
+      document.querySelector('#menuButton').addEventListener('click', () => showToast('More options will be available here'));
+      document.querySelector('#profileButton').addEventListener('click', () => showToast('Welcome, Rinee'));
+      document.querySelector('#themeButton').addEventListener('click', () => {
+        document.body.classList.toggle('calm');
+        const calm = document.body.classList.contains('calm');
+        document.body.style.setProperty('--glow-opacity', calm ? '.08' : '.28');
+        document.querySelector('.app').style.filter = calm ? 'saturate(.72)' : '';
+        showToast(calm ? 'Ambient glow softened' : 'Ambient glow restored');
+      });
+    </script>
+  </body>
+</html>
+
