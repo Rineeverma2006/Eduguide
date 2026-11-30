@@ -132,7 +132,7 @@
         width: 110px;
         height: 110px;
         margin-bottom: 12px;
-        filter: drop-shadow(0 8px 23px rgba(0, 119, 255, .31));
+        filter: drop-shadow(0 8px 23px rgba(74, 87, 255, .28)) drop-shadow(0 0 26px rgba(28, 193, 255, .12));
         animation: orb-float 5.2s ease-in-out infinite;
       }
       .orb-wrap::before {
@@ -140,10 +140,10 @@
         z-index: -1;
         inset: 12px;
         content: "";
-        border-radius: 43% 57% 49% 51% / 48% 42% 58% 52%;
-        background: #236fe9;
-        filter: blur(22px);
-        opacity: .56;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #6138d8, #168dd3 58%, #ea6a9f);
+        filter: blur(25px);
+        opacity: .48;
         animation: halo 3.8s ease-in-out infinite alternate;
       }
       .orb-svg { position: absolute; inset: -5%; width: 110%; height: 110%; overflow: visible; filter: drop-shadow(0 0 14px rgba(61, 112, 255, .24)); }
@@ -317,33 +317,28 @@
           <div class="orb-wrap" role="img" aria-label="Animated blue energy orb">
             <svg class="orb-svg" viewBox="0 0 120 120" aria-hidden="true">
               <defs>
-                <radialGradient id="orb-core" cx="40%" cy="34%" r="76%">
-                  <stop offset="0" stop-color="#101b32" />
-                  <stop offset=".58" stop-color="#070b14" />
-                  <stop offset="1" stop-color="#030509" />
+                <radialGradient id="orb-core" cx="42%" cy="35%" r="78%">
+                  <stop offset="0" stop-color="#fff0b2" />
+                  <stop offset=".09" stop-color="#ffb35c" />
+                  <stop offset=".22" stop-color="#da5caa" />
+                  <stop offset=".43" stop-color="#5749dc" />
+                  <stop offset=".68" stop-color="#128fca" />
+                  <stop offset="1" stop-color="#101642" />
                 </radialGradient>
                 <linearGradient id="orb-rim" x1="4" y1="8" x2="112" y2="110" gradientUnits="userSpaceOnUse">
-                  <stop offset="0" stop-color="#426dff" />
-                  <stop offset=".48" stop-color="#7ceaff" />
-                  <stop offset="1" stop-color="#426dff" />
+                  <stop offset="0" stop-color="#37bfff" />
+                  <stop offset=".29" stop-color="#715bff" />
+                  <stop offset=".57" stop-color="#e96cb6" />
+                  <stop offset=".8" stop-color="#ffc66d" />
+                  <stop offset="1" stop-color="#37bfff" />
                   <animateTransform attributeName="gradientTransform" type="rotate" from="0 60 60" to="360 60 60" dur="5s" repeatCount="indefinite" />
                 </linearGradient>
                 <filter id="orb-soft-glow" x="-40%" y="-40%" width="180%" height="180%">
                   <feGaussianBlur stdDeviation="4.5" />
                 </filter>
-                <filter id="orb-warp" x="-35%" y="-35%" width="170%" height="170%">
-                  <feTurbulence type="fractalNoise" baseFrequency=".014 .02" numOctaves="2" seed="8" result="noise">
-                    <animate attributeName="baseFrequency" values=".012 .019;.018 .012;.01 .017;.015 .022;.012 .019" dur="7s" repeatCount="indefinite" />
-                  </feTurbulence>
-                  <feDisplacementMap in="SourceGraphic" in2="noise" scale="8" xChannelSelector="R" yChannelSelector="G">
-                    <animate attributeName="scale" values="5;11;7;12;5" dur="7s" repeatCount="indefinite" />
-                  </feDisplacementMap>
-                </filter>
-                <path id="orb-shape" d="M60 15 C73 15 82 23 94 32 C106 40 117 50 114 62 C111 75 99 81 87 90 C76 98 64 105 52 100 C39 95 26 88 15 78 C5 68 3 57 10 46 C18 34 30 27 41 21 C49 16 54 15 60 15 Z">
-                  <animate attributeName="d" dur="7s" repeatCount="indefinite" values="M60 15 C73 15 82 23 94 32 C106 40 117 50 114 62 C111 75 99 81 87 90 C76 98 64 105 52 100 C39 95 26 88 15 78 C5 68 3 57 10 46 C18 34 30 27 41 21 C49 16 54 15 60 15 Z;M60 16 C76 13 86 24 98 31 C110 39 117 51 113 64 C108 77 97 84 84 92 C72 100 60 103 47 97 C34 91 22 85 12 73 C4 63 6 51 15 40 C25 29 35 24 46 18 C52 15 57 14 60 16 Z;M60 13 C72 17 85 20 95 32 C106 44 119 49 115 62 C111 75 98 83 86 94 C74 104 61 102 48 99 C34 96 21 87 12 76 C3 65 4 54 11 42 C18 31 31 26 41 19 C48 14 54 12 60 13 Z;M60 15 C73 15 82 23 94 32 C106 40 117 50 114 62 C111 75 99 81 87 90 C76 98 64 105 52 100 C39 95 26 88 15 78 C5 68 3 57 10 46 C18 34 30 27 41 21 C49 16 54 15 60 15 Z" />
-                </path>
+                <circle id="orb-shape" cx="60" cy="60" r="47" />
               </defs>
-              <use href="#orb-shape" fill="url(#orb-core)" stroke="url(#orb-rim)" stroke-width="2.2" filter="url(#orb-warp)" />
+              <use href="#orb-shape" fill="url(#orb-core)" stroke="url(#orb-rim)" stroke-width="1.8" />
               <use href="#orb-shape" fill="none" stroke="url(#orb-rim)" stroke-width="8" opacity=".35" filter="url(#orb-soft-glow)" />
             </svg>
           </div>
