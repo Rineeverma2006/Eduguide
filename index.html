@@ -150,16 +150,11 @@
         position: absolute;
         inset: 3px;
         overflow: hidden;
-        border: 1px solid rgba(192, 216, 255, .5);
+        border: 1px solid rgba(91, 159, 255, .4);
         border-radius: 23% 31% 24% 33% / 32% 23% 33% 24%;
-        background:
-          radial-gradient(ellipse at 58% 37%, rgba(255, 233, 184, .99) 0 5%, rgba(254, 128, 68, .94) 8%, transparent 20%),
-          radial-gradient(ellipse at 43% 66%, rgba(97, 222, 255, .96) 0 9%, transparent 24%),
-          radial-gradient(ellipse at 69% 61%, rgba(255, 197, 100, .92) 0 6%, transparent 22%),
-          radial-gradient(ellipse at 39% 37%, #3696ff 0 9%, transparent 27%),
-          conic-gradient(from 25deg at 52% 49%, #111c75, #db5fcd, #152cc1, #18bde8, #2d2e99, #f3a743, #352184, #111c75);
-        box-shadow: inset -11px -12px 20px rgba(0, 0, 24, .72), inset 5px 4px 16px rgba(255,255,255,.27), 0 0 19px rgba(64, 132, 255, .34), 0 0 34px rgba(124, 59, 230, .15);
-        animation: orb-diamond 10s ease-in-out infinite;
+        background: #070b14;
+        box-shadow: inset -11px -12px 22px rgba(0, 0, 24, .78), inset 4px 3px 13px rgba(65, 132, 255, .16), 0 0 18px rgba(64, 132, 255, .25);
+        animation: orb-spin 18s linear infinite;
       }
       .orb::before, .orb::after {
         position: absolute;
@@ -169,22 +164,17 @@
         pointer-events: none;
       }
       .orb::before {
-        inset: 7% -28%;
-        border: 6px solid transparent;
-        border-top-color: rgba(104, 218, 255, .88);
-        border-right-color: rgba(81, 103, 255, .78);
-        filter: blur(2px);
-        transform: rotate(-37deg);
-        animation: ribbon 5.5s ease-in-out infinite alternate;
+        inset: -7%;
+        background: conic-gradient(from 0deg, transparent 0 38%, #355df0 44%, #72e5ff 51%, transparent 59% 100%);
+        -webkit-mask: radial-gradient(ellipse at center, transparent 56%, #000 60% 73%, transparent 78%);
+        mask: radial-gradient(ellipse at center, transparent 56%, #000 60% 73%, transparent 78%);
+        filter: blur(1.4px);
+        animation: border-sweep 3.8s linear infinite;
       }
       .orb::after {
-        inset: 17% -17%;
-        border: 4px solid transparent;
-        border-bottom-color: rgba(250, 179, 81, .88);
-        border-left-color: rgba(232, 92, 174, .76);
-        filter: blur(1px);
-        transform: rotate(33deg);
-        animation: ribbon 4.3s ease-in-out infinite alternate-reverse;
+        inset: 7%;
+        border: 1px solid rgba(66, 112, 226, .12);
+        background: radial-gradient(ellipse at 35% 31%, rgba(36, 76, 156, .2), transparent 48%);
       }
       .orb-glint {
         position: absolute;
@@ -194,8 +184,8 @@
         width: 23%;
         height: 10%;
         border-radius: 50%;
-        background: rgba(255,255,255,.56);
-        filter: blur(5px);
+        background: rgba(114, 229, 255, .6);
+        filter: blur(6px);
         transform: rotate(-40deg);
       }
       .greeting { margin: 0; color: #a8b8c0; font-size: 15px; font-weight: 500; letter-spacing: -.015em; }
@@ -306,13 +296,8 @@
       }
       .toast.visible { opacity: 1; transform: translateY(0); }
       @keyframes orb-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
-      @keyframes orb-diamond {
-        0%, 100% { border-radius: 23% 31% 24% 33% / 32% 23% 33% 24%; transform: rotate(45deg) scale(1); }
-        25% { border-radius: 29% 23% 34% 20% / 22% 34% 20% 32%; transform: rotate(53deg) scale(1.04, .97); }
-        50% { border-radius: 20% 35% 22% 29% / 33% 20% 35% 19%; transform: rotate(45deg) scale(.98, 1.04); }
-        75% { border-radius: 34% 19% 30% 23% / 21% 32% 19% 35%; transform: rotate(37deg) scale(1.03, 1.01); }
-      }
-      @keyframes ribbon { from { transform: rotate(-37deg) scale(.94); } to { transform: rotate(28deg) scale(1.07); } }
+      @keyframes orb-spin { from { transform: rotate(45deg); } to { transform: rotate(405deg); } }
+      @keyframes border-sweep { to { transform: rotate(360deg); } }
       @keyframes ribbon { from { transform: rotate(-37deg) scale(.94); } to { transform: rotate(28deg) scale(1.07); } }
       @keyframes halo { from { opacity: .38; transform: scale(.9); } to { opacity: .7; transform: scale(1.1); } }
       @keyframes reveal { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
