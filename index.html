@@ -124,15 +124,15 @@
         justify-content: center;
         padding: 56px 26px 34px 86px;
         text-align: center;
-        transform: translateY(9px);
+        transform: translateY(-4px);
       }
       .welcome { width: min(100%, 650px); display: flex; align-items: center; flex-direction: column; }
       .orb-wrap {
         position: relative;
-        width: 78px;
-        height: 78px;
-        margin-bottom: 10px;
-        filter: drop-shadow(0 7px 16px rgba(0, 119, 255, .23));
+        width: 110px;
+        height: 110px;
+        margin-bottom: 12px;
+        filter: drop-shadow(0 8px 23px rgba(0, 119, 255, .31));
         animation: orb-float 5.2s ease-in-out infinite;
       }
       .orb-wrap::before {
@@ -140,7 +140,7 @@
         z-index: -1;
         inset: 12px;
         content: "";
-        border-radius: 50%;
+        border-radius: 23% 31% 24% 33% / 32% 23% 33% 24%;
         background: #236fe9;
         filter: blur(22px);
         opacity: .56;
@@ -150,21 +150,21 @@
         position: absolute;
         inset: 3px;
         overflow: hidden;
-        border: 1px solid rgba(174, 212, 255, .36);
-        border-radius: 50%;
+        border: 1px solid rgba(192, 216, 255, .5);
+        border-radius: 23% 31% 24% 33% / 32% 23% 33% 24%;
         background:
           radial-gradient(ellipse at 58% 37%, rgba(255, 233, 184, .99) 0 5%, rgba(254, 128, 68, .94) 8%, transparent 20%),
           radial-gradient(ellipse at 43% 66%, rgba(97, 222, 255, .96) 0 9%, transparent 24%),
           radial-gradient(ellipse at 69% 61%, rgba(255, 197, 100, .92) 0 6%, transparent 22%),
           radial-gradient(ellipse at 39% 37%, #3696ff 0 9%, transparent 27%),
           conic-gradient(from 25deg at 52% 49%, #111c75, #db5fcd, #152cc1, #18bde8, #2d2e99, #f3a743, #352184, #111c75);
-        box-shadow: inset -9px -11px 18px rgba(0, 0, 24, .7), inset 5px 4px 15px rgba(255,255,255,.22), 0 0 16px rgba(64, 132, 255, .24);
-        animation: orb-turn 9s linear infinite;
+        box-shadow: inset -11px -12px 20px rgba(0, 0, 24, .72), inset 5px 4px 16px rgba(255,255,255,.27), 0 0 19px rgba(64, 132, 255, .34), 0 0 34px rgba(124, 59, 230, .15);
+        animation: orb-diamond 10s ease-in-out infinite;
       }
       .orb::before, .orb::after {
         position: absolute;
         content: "";
-        border-radius: 50%;
+        border-radius: 23% 31% 24% 33% / 32% 23% 33% 24%;
         mix-blend-mode: screen;
         pointer-events: none;
       }
@@ -189,10 +189,10 @@
       .orb-glint {
         position: absolute;
         z-index: 1;
-        top: 13px;
-        left: 23px;
-        width: 20px;
-        height: 9px;
+        top: 22%;
+        left: 31%;
+        width: 23%;
+        height: 10%;
         border-radius: 50%;
         background: rgba(255,255,255,.56);
         filter: blur(5px);
@@ -306,7 +306,12 @@
       }
       .toast.visible { opacity: 1; transform: translateY(0); }
       @keyframes orb-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
-      @keyframes orb-turn { to { transform: rotate(360deg); } }
+      @keyframes orb-diamond {
+        0%, 100% { border-radius: 23% 31% 24% 33% / 32% 23% 33% 24%; transform: rotate(45deg) scale(1); }
+        25% { border-radius: 29% 23% 34% 20% / 22% 34% 20% 32%; transform: rotate(53deg) scale(1.04, .97); }
+        50% { border-radius: 20% 35% 22% 29% / 33% 20% 35% 19%; transform: rotate(45deg) scale(.98, 1.04); }
+        75% { border-radius: 34% 19% 30% 23% / 21% 32% 19% 35%; transform: rotate(37deg) scale(1.03, 1.01); }
+      }
       @keyframes ribbon { from { transform: rotate(-37deg) scale(.94); } to { transform: rotate(28deg) scale(1.07); } }
       @keyframes ribbon { from { transform: rotate(-37deg) scale(.94); } to { transform: rotate(28deg) scale(1.07); } }
       @keyframes halo { from { opacity: .38; transform: scale(.9); } to { opacity: .7; transform: scale(1.1); } }
@@ -318,7 +323,7 @@
         .rail { width: 45px; padding-top: 14px; }
         .rail-logo { margin-top: 54px; }
         .main { padding: 54px 16px 62px 58px; transform: translateY(2px); }
-        .orb-wrap { width: 70px; height: 70px; margin-bottom: 8px; }
+        .orb-wrap { width: 92px; height: 92px; margin-bottom: 9px; }
         h1 { font-size: 23px; }
         .subline { margin: 8px 0 20px; font-size: 11px; }
         .chat-shell { border-radius: 15px; }
@@ -332,7 +337,7 @@
       }
       @media (max-height: 680px) {
         .main { justify-content: flex-start; padding-top: 47px; padding-bottom: 20px; transform: none; }
-        .orb-wrap { width: 62px; height: 62px; margin-bottom: 4px; }
+        .orb-wrap { width: 80px; height: 80px; margin-bottom: 5px; }
         .subline { margin: 6px 0 14px; }
         .chat-input-row { padding-top: 2px; padding-bottom: 7px; }
         textarea { min-height: 50px; }
