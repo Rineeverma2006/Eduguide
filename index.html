@@ -333,9 +333,32 @@
                 <filter id="orb-soft-glow" x="-40%" y="-40%" width="180%" height="180%">
                   <feGaussianBlur stdDeviation="3.2" />
                 </filter>
+                <clipPath id="orb-clip"><circle cx="60" cy="60" r="47" /></clipPath>
                 <circle id="orb-shape" cx="60" cy="60" r="47" />
               </defs>
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#4d7ec5" stroke-width=".7" opacity=".13">
+                <animate attributeName="r" values="49;56;49" dur="5s" repeatCount="indefinite" />
+                <animate attributeName="opacity" values=".08;.2;.08" dur="5s" repeatCount="indefinite" />
+              </circle>
+              <ellipse cx="60" cy="60" rx="56" ry="24" fill="none" stroke="#4d7ec5" stroke-width=".7" stroke-dasharray="3 5" opacity=".34">
+                <animateTransform attributeName="transform" type="rotate" from="-28 60 60" to="332 60 60" dur="14s" repeatCount="indefinite" />
+              </ellipse>
+              <ellipse cx="60" cy="60" rx="54" ry="31" fill="none" stroke="#8edcf0" stroke-width=".75" stroke-dasharray="17 130" opacity=".48">
+                <animateTransform attributeName="transform" type="rotate" from="62 60 60" to="-298 60 60" dur="11s" repeatCount="indefinite" />
+              </ellipse>
+              <g>
+                <circle cx="60" cy="10" r="1.25" fill="#8edcf0" opacity=".8" />
+                <animateTransform attributeName="transform" type="rotate" from="0 60 60" to="360 60 60" dur="8s" repeatCount="indefinite" />
+              </g>
               <use href="#orb-shape" fill="url(#orb-core)" stroke="url(#orb-rim)" stroke-width="1.5" />
+              <g clip-path="url(#orb-clip)">
+                <ellipse cx="34" cy="42" rx="24" ry="13" fill="#4d7ec5" opacity=".2" filter="url(#orb-soft-glow)">
+                  <animateTransform attributeName="transform" type="translate" values="-11 -5;18 13;-7 18;-11 -5" dur="7s" repeatCount="indefinite" />
+                </ellipse>
+                <path d="M13 72 C32 40 55 90 108 46" fill="none" stroke="#8edcf0" stroke-width="4" stroke-dasharray="22 130" opacity=".2" filter="url(#orb-soft-glow)">
+                  <animate attributeName="stroke-dashoffset" from="0" to="-152" dur="5s" repeatCount="indefinite" />
+                </path>
+              </g>
               <use href="#orb-shape" fill="none" stroke="url(#orb-rim)" stroke-width="6" opacity=".16" filter="url(#orb-soft-glow)" />
             </svg>
           </div>
